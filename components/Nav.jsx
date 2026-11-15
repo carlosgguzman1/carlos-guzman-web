@@ -20,7 +20,8 @@ export default function Nav() {
 
   useEffect(() => { setOpen(false); }, [path]);
 
-  const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+  const isOn = (href) =>
+    href.includes('#') ? false : href === '/' ? path === '/' : path.startsWith(href);
 
   return (
     <header className={`nav ${stuck ? 'stuck' : ''}`}>
@@ -58,7 +59,12 @@ export default function Nav() {
 
       <div className={`mobile-menu ${open ? 'open' : ''}`}>
         {nav.map((i) => (
-          <Link key={i.href} href={i.href} className={isOn(i.href) ? 'on' : undefined}>
+          <Link
+            key={i.href}
+            href={i.href}
+            className={isOn(i.href) ? 'on' : undefined}
+            onClick={() => setOpen(false)}
+          >
             {i.label}
           </Link>
         ))}

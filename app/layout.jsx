@@ -28,6 +28,7 @@ import config, { T } from '@/site.config';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FloatWA from '@/components/FloatWA';
+import ScrollProgress from '@/components/ScrollProgress';
 import './globals.css';
 
 // ── A · CLÍNICA MODERNA (activa) ──
@@ -138,6 +139,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang={brand.lang} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body style={cssVars}>
+        <ScrollProgress />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

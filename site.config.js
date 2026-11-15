@@ -109,6 +109,7 @@ const config = {
   /* ── Navegación ─────────────────────────────────────────────────── */
   nav: [
     { label: 'Inicio', href: '/' },
+    { label: 'Compounding', href: '/#compounding' },
     { label: 'Sofía RX', href: '/sofia-rx' },
     { label: 'Páginas web', href: '/paginas-web' },
     { label: 'Protocolos', href: '/protocolos' },
@@ -125,7 +126,110 @@ const config = {
     protocolos: 'Hola Carlos, soy médico y me interesan tus protocolos de compounding.',
     web: 'Hola Carlos, quiero cotizar una página web para mi práctica.',
     orientacion: 'Hola Carlos, no sé por dónde empezar. ¿Me orientas?',
+    webIgual: 'Hola Carlos, vi tu página y quiero una igual para mi práctica.',
   },
+
+  /* ── Datos que cuentan al bajar (home) ──────────────────────────────
+     `n` es el número que se anima; `antes`/`despues` van pegados a él.
+     Usa solo datos que puedas sostener frente a un cliente.
+     ───────────────────────────────────────────────────────────────── */
+  datos: [
+    { n: 503, despues: 'A', k: 'Compounding', v: 'Farmacéutico de compounding en ejercicio' },
+    { n: 24, despues: '/7', k: 'Sofía RX', v: 'Contesta el teléfono a cualquier hora' },
+    { n: 72, despues: ' h', k: 'Puesta en marcha', v: 'De la demo aprobada a producción' },
+    { n: 10, despues: ' días', k: 'Páginas web', v: 'Para entregar una práctica completa' },
+  ],
+
+  /* ── Compounding: la sección que se llena al bajar (home) ───────────
+     Cada área completa una línea de la "hoja de formulación".
+     REVISA este texto clínico antes de publicar: es tu firma.
+     ───────────────────────────────────────────────────────────────── */
+  compounding: {
+    hoja: { titulo: 'Hoja de formulación', subtitulo: 'Áreas de compounding' },
+    areas: [
+      {
+        t: 'Salud hormonal',
+        formas: 'Cremas, cápsulas, troches',
+        para: 'Ginecología, endocrinología, medicina funcional',
+        d: 'Terapia hormonal en la dosis que tu paciente necesita, no en la que viene en la caja.',
+        li: ['Dosis y combinaciones ajustadas por paciente', 'Protocolo de inicio, titulación y seguimiento', 'Formulario de orden médica listo para usar'],
+      },
+      {
+        t: 'Manejo de peso',
+        formas: 'Inyectables por receta',
+        para: 'Clínicas de peso, medicina interna, estéticas',
+        d: 'Apoyo farmacéutico para terapias GLP-1 cuando determinas que tu paciente necesita una preparación individualizada.',
+        li: ['Esquemas de titulación para el prescriptor', 'Material educativo para el paciente', 'Seguimiento de tolerancia y adherencia'],
+      },
+      {
+        t: 'Péptidos',
+        formas: 'Formulación estéril',
+        para: 'Medicina regenerativa, bienestar, longevidad',
+        d: 'Formulación estéril acompañada de evidencia, dosificación y educación para tu equipo.',
+        li: ['Resumen de evidencia por péptido', 'Guías de dosificación y reconstitución', 'Adiestramiento al personal clínico'],
+      },
+      {
+        t: 'Dermatología y estética',
+        formas: 'Cremas, geles, sueros',
+        para: 'Dermatología, med spas, estéticas',
+        d: 'Tópicos con las combinaciones y concentraciones que no consigues en un producto comercial.',
+        li: ['Varios activos en una sola preparación', 'Bases escogidas según el tipo de piel', 'Línea propia para tu práctica'],
+      },
+      {
+        t: 'Salud de la mujer',
+        formas: 'Cremas y supositorios vaginales',
+        para: 'Ginecología y obstetricia',
+        d: 'Preparaciones vaginales y tópicas a la medida para lo que la opción comercial no resuelve.',
+        li: ['Concentraciones individualizadas', 'Formas de dosificación alternas', 'Protocolos por indicación'],
+      },
+      {
+        t: 'Dosis a la medida',
+        formas: 'Líquidos, cápsulas, tópicos',
+        para: 'Pediatría, geriatría, cualquier especialidad',
+        d: 'Cuando el paciente no tolera, no puede tragar o no existe la concentración que necesita.',
+        li: ['Sin colorantes, lactosa ni otros excipientes', 'Concentraciones pediátricas y geriátricas', 'Cambio de forma: de tableta a líquido o tópico'],
+      },
+    ],
+    cierre: 'Tú decides la terapia. Yo me encargo de que la formulación, el protocolo y la orden médica estén a la altura.',
+    aviso: 'Contenido para profesionales de la salud. Las preparaciones compuestas se despachan solo con receta para un paciente individual y no son medicamentos aprobados por la FDA.',
+  },
+
+  /* ── "Pruébala con tus colores" (home) ──────────────────────────────
+     Cada entrada usa una de las PALETAS de arriba. El visitante toca
+     una y la página entera cambia de color en vivo.
+     ───────────────────────────────────────────────────────────────── */
+  temasDemo: [
+    {
+      key: 'clinico', label: 'Verde clínico', para: 'Farmacia, medicina general',
+      url: 'tufarmacia.com', iniciales: 'FC', nombre: 'Farmacia de tu comunidad', lugar: 'Tu pueblo, Puerto Rico',
+      titular: 'Tu receta lista sin hacer fila.', texto: 'Refills por WhatsApp, entrega a domicilio y un farmacéutico que te conoce.',
+      servicios: ['Refills', 'Entrega', 'Vacunas'],
+    },
+    {
+      key: 'estetica', label: 'Rosa arena', para: 'Ginecología, estética, med spa',
+      url: 'dratunombre.com', iniciales: 'DT', nombre: 'Dra. Tu Nombre', lugar: 'Ginecología · Tu pueblo',
+      titular: 'Salud de la mujer en cada etapa.', texto: 'Citas el mismo mes, trato cercano y respuestas claras desde la primera visita.',
+      servicios: ['Consulta', 'Menopausia', 'Prenatal'],
+    },
+    {
+      key: 'confianza', label: 'Azul confianza', para: 'Cardiología, pediatría, dental',
+      url: 'drtunombre.com', iniciales: 'DT', nombre: 'Dr. Tu Nombre', lugar: 'Cardiología · Tu pueblo',
+      titular: 'Tu corazón, en buenas manos.', texto: 'Evaluación, pruebas y seguimiento en una misma oficina.',
+      servicios: ['Evaluación', 'Eco', 'Seguimiento'],
+    },
+    {
+      key: 'bienestar', label: 'Verde oliva', para: 'Nutrición, medicina funcional',
+      url: 'tuclinica.com', iniciales: 'TC', nombre: 'Tu Clínica de Bienestar', lugar: 'Bienestar · Tu pueblo',
+      titular: 'Un plan que se ajusta a tu vida.', texto: 'Nutrición, manejo de peso y seguimiento mensual con el mismo equipo.',
+      servicios: ['Nutrición', 'Peso', 'Laboratorios'],
+    },
+    {
+      key: 'grafito', label: 'Grafito', para: 'Cirugía, especialistas',
+      url: 'drtunombre.com', iniciales: 'DT', nombre: 'Dr. Tu Nombre', lugar: 'Cirugía · Tu pueblo',
+      titular: 'Precisión antes, durante y después.', texto: 'Evaluación sin prisa y seguimiento directo con tu cirujano.',
+      servicios: ['Evaluación', 'Cirugía', 'Recuperación'],
+    },
+  ],
 
   /* ── Franja de datos (home) ─────────────────────────────────────── */
   strip: [

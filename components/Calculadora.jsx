@@ -21,7 +21,7 @@ export default function Calculadora() {
     const perdidasMes = perdidasDia * diasMes;
     // Supuesto deliberadamente conservador: solo 1 de cada 3 llamadas
     // perdidas era una venta real que no regresó.
-    const ventasPerdidas = perdidasMes * 0.35;
+    const ventasPerdidas = perdidasMes / 3;
     const dineroMes = ventasPerdidas * valor;
     return {
       perdidasDia: Math.round(perdidasDia),

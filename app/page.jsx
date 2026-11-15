@@ -6,14 +6,17 @@ import WAButton from '@/components/WAButton';
 import Portrait from '@/components/Portrait';
 import DemoCard from '@/components/DemoCard';
 import Calculadora from '@/components/Calculadora';
+import CountUp from '@/components/CountUp';
+import FormulaStory from '@/components/FormulaStory';
+import ThemeLab from '@/components/ThemeLab';
 
-const { wa, strip, servicios, proceso } = config;
+const { wa, datos, servicios, proceso } = config;
 
 export default function Home() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="hero">
+      <section className="hero hero-seq">
         <div className="wrap hero-grid">
           <div>
             <Ficha>San Juan, Puerto Rico · PharmD</Ficha>
@@ -29,32 +32,61 @@ export default function Home() {
             </p>
             <div className="btn-row">
               <WAButton msg={wa.auditoria}>Solicitar una auditoría</WAButton>
-              <Link className="btn btn-ghost" href="/sofia-rx">Conocer a Sofía RX</Link>
+              <Link className="btn btn-ghost" href="/#compounding">Ver qué se puede formular</Link>
             </div>
             <p className="hero-note">
               Farmacéutico de compounding 503A en ejercicio · Consultoría e implementación
             </p>
           </div>
 
-          <Portrait
-            alt="Carlos Guzmán, PharmD, farmacéutico de compounding en San Juan, Puerto Rico"
-            capLeft="PharmD · Compounding 503A"
-            capRight="San Juan, PR"
-          />
+          <div className="hero-art">
+            <Portrait
+              alt="Carlos Guzmán, PharmD, farmacéutico de compounding en San Juan, Puerto Rico"
+              capLeft="PharmD · Compounding 503A"
+              capRight="San Juan, PR"
+            />
+            <div className="hero-tag t1" aria-hidden="true">
+              <span className="dot" /> Compounding 503A
+            </div>
+            <div className="hero-tag t2" aria-hidden="true">
+              <b>Rx</b> Protocolos para médicos
+            </div>
+          </div>
+        </div>
+        <a className="scroll-cue" href="#datos" aria-label="Bajar a los datos">
+          <span /> Baja
+        </a>
+      </section>
+
+      {/* ── DATOS QUE CUENTAN ── */}
+      <section className="datos" id="datos">
+        <div className="wrap">
+          <Reveal className="datos-in stg">
+            {datos.map((d) => (
+              <div className="dato" key={d.k}>
+                <div className="dato-n">
+                  <CountUp to={d.n} prefix={d.antes || ''} suffix={d.despues || ''} />
+                </div>
+                <div className="dato-k">{d.k}</div>
+                <div className="dato-v">{d.v}</div>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      {/* ── FRANJA ── */}
-      <section className="strip">
-        <div className="wrap" style={{ paddingInline: 0 }}>
-          <div className="strip-in">
-            {strip.map((s) => (
-              <div className="strip-cell" key={s.k}>
-                <div className="strip-k">{s.k}</div>
-                <div className="strip-v">{s.v}</div>
-              </div>
-            ))}
-          </div>
+      {/* ── COMPOUNDING: se llena al bajar ── */}
+      <section className="sec sec-alt" id="compounding">
+        <div className="wrap">
+          <Reveal className="sec-head narrow">
+            <Ficha>Ficha 01 — Compounding para médicos y estéticas</Ficha>
+            <h2>Lo que puedes formular para tus pacientes.</h2>
+            <p className="lead">
+              Sigue bajando. Cada área completa una línea de la hoja: qué se prepara, en qué
+              forma y qué recibes tú como prescriptor.
+            </p>
+          </Reveal>
+          <FormulaStory />
         </div>
       </section>
 
@@ -62,7 +94,7 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha>Ficha 01 — Las dos disciplinas</Ficha>
+            <Ficha>Ficha 02 — Las dos disciplinas</Ficha>
             <h2>Dos áreas que casi nadie combina. Yo trabajo en las dos todos los días.</h2>
             <p className="lead">
               Una me da el criterio clínico. La otra me da las herramientas. Juntas son la razón
@@ -70,7 +102,7 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <Reveal className="pillars">
+          <Reveal className="pillars stg">
             <article className="pillar">
               <div className="card-n">Disciplina A</div>
               <h3>Compounding y práctica clínica</h3>
@@ -102,18 +134,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PROBLEMA ── */}
-      <section className="sec sec-alt">
+      {/* ── PRUÉBALA CON TUS COLORES ── */}
+      <section className="sec sec-alt" id="tu-pagina">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha>Ficha 02 — El problema real</Ficha>
+            <Ficha>Ficha 03 — Páginas web para tu práctica</Ficha>
+            <h2>Esta página puede ser la tuya. Pruébala con tus colores.</h2>
+            <p className="lead">
+              Toca una especialidad y mira cómo cambia todo lo que tienes en pantalla. Mismo
+              sistema, tu nombre, tus servicios y tu WhatsApp. Lista en 7 a 10 días.
+            </p>
+          </Reveal>
+          <Reveal>
+            <ThemeLab />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── PROBLEMA ── */}
+      <section className="sec">
+        <div className="wrap">
+          <Reveal className="sec-head narrow">
+            <Ficha>Ficha 04 — El problema real</Ficha>
             <h2>El teléfono de una farmacia no descansa. Tu equipo sí.</h2>
             <p className="lead">
               No hablo de teoría. Trabajo dentro de una farmacia de compounding todos los días,
               y estos son los tres puntos donde se pierde dinero sin que nadie lo note.
             </p>
           </Reveal>
-          <Reveal className="facts">
+          <Reveal className="facts stg">
             <div className="fact">
               <h3>Llamadas sin contestar</h3>
               <p>Hora pico, dos técnicos, cinco líneas. La llamada que nadie coge casi siempre era un refill — y ese paciente llama a la farmacia de al lado.</p>
@@ -131,10 +180,10 @@ export default function Home() {
       </section>
 
       {/* ── CALCULADORA ── */}
-      <section className="sec" id="calculadora">
+      <section className="sec sec-alt" id="calculadora">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha>Ficha 03 — Haz la cuenta</Ficha>
+            <Ficha>Ficha 05 — Haz la cuenta</Ficha>
             <h2>¿Cuánto te cuesta el teléfono que nadie contesta?</h2>
             <p className="lead">
               Mueve los controles con los números de tu farmacia. En cinco segundos vas a saber
@@ -148,18 +197,18 @@ export default function Home() {
       </section>
 
       {/* ── SERVICIOS ── */}
-      <section className="sec sec-alt" id="servicios">
+      <section className="sec" id="servicios">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha>Ficha 04 — Servicios</Ficha>
-            <h2>Cinco formas de trabajar conmigo.</h2>
+            <Ficha>Ficha 06 — Servicios</Ficha>
+            <h2>Seis formas de trabajar conmigo.</h2>
             <p className="lead">
               Empaquetados, con alcance claro. Si no sabes por dónde empezar, empieza por la
               auditoría: es gratis y te dice exactamente dónde estás perdiendo dinero.
             </p>
           </Reveal>
 
-          <Reveal className="grid-3">
+          <Reveal className="grid-3 stg">
             {servicios.map((s) => (
               <article className="card" key={s.t}>
                 <div className="card-n">{s.n}</div>
@@ -180,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* ── DEMO ── */}
-      <section className="sec" id="demo">
+      <section className="sec sec-alt" id="demo">
         <div className="wrap">
           <Reveal><DemoCard /></Reveal>
         </div>
@@ -190,10 +239,10 @@ export default function Home() {
       <section className="sec sec-dark">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha pale>Ficha 05 — Cómo trabajamos</Ficha>
+            <Ficha pale>Ficha 07 — Cómo trabajamos</Ficha>
             <h2>De la primera llamada a producción, en una semana.</h2>
           </Reveal>
-          <Reveal className="steps">
+          <Reveal className="steps stg">
             {proceso.map((p) => (
               <div className="step" key={p.n}>
                 <div className="step-n">{p.n}</div>
@@ -209,10 +258,10 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <Reveal className="sec-head narrow">
-            <Ficha>Ficha 06 — Para quién trabajo</Ficha>
+            <Ficha>Ficha 08 — Para quién trabajo</Ficha>
             <h2>Farmacias primero. Después, salud en general.</h2>
           </Reveal>
-          <Reveal className="grid-3">
+          <Reveal className="grid-3 stg">
             <div className="card-plain">
               <h3>Farmacias independientes</h3>
               <p>Comunidad, compounding o especialidad. Es mi terreno: hablo tu idioma, conozco tu flujo y sé qué pregunta el paciente antes de que lo diga.</p>
