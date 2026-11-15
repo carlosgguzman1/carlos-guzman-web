@@ -17,7 +17,9 @@
    ══════════════════════════════════════════════════════════════════ */
 
 // ── A · CLÍNICA MODERNA (activa) ──
-import { Instrument_Sans, Inter, IBM_Plex_Mono } from 'next/font/google';
+// Las fuentes de la opción A viven en app/fonts/ (no dependen de Google
+// al publicar). Las opciones B y C sí se bajan de Google Fonts.
+import localFont from 'next/font/local';
 
 // ── B · EDITORIAL ──
 // import { Source_Serif_4, Inter, IBM_Plex_Mono } from 'next/font/google';
@@ -32,16 +34,16 @@ import ScrollProgress from '@/components/ScrollProgress';
 import './globals.css';
 
 // ── A · CLÍNICA MODERNA (activa) ──
-const display = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const display = localFont({
+  src: './fonts/instrument-sans-latin-wght-normal.woff2',
+  weight: '400 700',
   variable: '--font-display',
   display: 'swap',
 });
 
-const body = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const body = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
   variable: '--font-body',
   display: 'swap',
 });
@@ -66,9 +68,11 @@ const body = Inter({
 //   variable: '--font-body', display: 'swap',
 // });
 
-const mono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const mono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
 });
