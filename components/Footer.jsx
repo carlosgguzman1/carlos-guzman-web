@@ -48,7 +48,7 @@ export default function Footer() {
           farmacéutico-paciente y no sustituye la evaluación de un profesional de la salud.
           Toda terapia mencionada está sujeta a evaluación y orden médica. Este sitio no recibe
           ni almacena información protegida de pacientes. © {year} {brand.name}, {brand.suffix}.
-          Todos los derechos reservados.
+          Todos los derechos reservados. <Link href="/privacidad">Política de privacidad</Link>
         </p>
       </div>
     </footer>
