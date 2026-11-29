@@ -35,6 +35,11 @@ export default function ContactForm() {
       (f.nota.trim() ? `\n*Nota:* ${f.nota.trim()}` : '');
 
     setOk(true);
+    // Medición: el formulario completo cuenta como "Lead" en Meta.
+    // No se envía nombre, teléfono ni nada personal, solo el interés.
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { content_name: f.interes });
+    }
     window.open(waUrl(msg), '_blank', 'noopener');
   };
 

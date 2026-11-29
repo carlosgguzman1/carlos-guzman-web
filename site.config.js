@@ -53,6 +53,12 @@ const config = {
   /* Paleta activa: clinico | confianza | estetica | bienestar | grafito */
   theme: 'clinico',
 
+  /* ── Píxel de Meta (medición de anuncios) ─────────────────────────
+     Pega aquí el ID del píxel (solo números, sale en Events Manager).
+     Vacío = el píxel no se carga. También se puede poner en Vercel como
+     NEXT_PUBLIC_META_PIXEL_ID, que tiene prioridad sobre este valor. */
+  metaPixelId: '',
+
   /* ── Marca ──────────────────────────────────────────────────────── */
   brand: {
     name: 'Carlos Guzmán',

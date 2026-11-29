@@ -2,7 +2,7 @@ import config, { waUrl } from '@/site.config';
 import Ficha from '@/components/Ficha';
 
 const { brand, contact, wa } = config;
-const VIGENCIA = '27 de noviembre de 2026';
+const VIGENCIA = '29 de noviembre de 2026';
 
 export const metadata = {
   title: 'Política de privacidad',
@@ -45,6 +45,16 @@ export default function Privacidad() {
           No vendemos ni alquilamos tu información. Los formularios y mensajes pasan por las
           plataformas que usamos para recibirlos (Meta y WhatsApp), que tienen sus propias
           políticas de privacidad.
+        </p>
+
+        <h3>Cookies y medición de anuncios</h3>
+        <p>
+          Este sitio usa el píxel de Meta para medir los resultados de nuestros anuncios en
+          Facebook e Instagram: qué páginas se visitan y cuándo alguien toca el botón de
+          WhatsApp o envía el formulario. El píxel usa cookies y datos técnicos de tu navegador.
+          No le enviamos a Meta tu nombre, teléfono ni el contenido de tus mensajes. Puedes
+          bloquear estas cookies desde la configuración de tu navegador o administrar tus
+          preferencias de anuncios en tu cuenta de Facebook o Instagram.
         </p>
 
         <h3>Cuánto tiempo la guardamos</h3>

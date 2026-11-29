@@ -31,6 +31,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FloatWA from '@/components/FloatWA';
 import ScrollProgress from '@/components/ScrollProgress';
+import MetaPixel from '@/components/MetaPixel';
 import './globals.css';
 
 // ── A · CLÍNICA MODERNA (activa) ──
@@ -153,6 +154,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <FloatWA />
+        <MetaPixel />
       </body>
     </html>
   );
