@@ -10,6 +10,7 @@ export default function sitemap() {
     { url: `${base}/protocolos`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/sobre`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
+    { url: `${base}/guia-menopausia`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/privacidad`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }
