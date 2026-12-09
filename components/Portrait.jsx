@@ -26,10 +26,12 @@ export default function Portrait({ alt, capLeft, capRight }) {
           onError={() => setFailed(true)}
         />
       )}
-      <figcaption className="portrait-cap">
-        <span>{capLeft}</span>
-        <span><b>{capRight}</b></span>
-      </figcaption>
+      {(capLeft || capRight) && (
+        <figcaption className="portrait-cap">
+          <span>{capLeft}</span>
+          <span>{capRight}</span>
+        </figcaption>
+      )}
     </figure>
   );
 }

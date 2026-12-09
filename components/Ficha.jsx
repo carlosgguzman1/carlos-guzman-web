@@ -1,4 +1,7 @@
-export default function Ficha({ children, center = false, pale = false }) {
-  const cls = ['ficha', center && 'center', pale && 'pale'].filter(Boolean).join(' ');
-  return <div className={cls}>{children}</div>;
+/* Antes dibujaba la etiqueta "FICHA 01 —" sobre cada título.
+   Era decoración de plantilla y no decía nada que el título no dijera,
+   así que ya no se muestra. Los usos en las páginas se dejaron como
+   están: para volver a mostrarla, cambia `return null` por el <div>. */
+export default function Ficha() {
+  return null;
 }

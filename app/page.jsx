@@ -6,7 +6,6 @@ import WAButton from '@/components/WAButton';
 import Portrait from '@/components/Portrait';
 import DemoCard from '@/components/DemoCard';
 import Calculadora from '@/components/Calculadora';
-import CountUp from '@/components/CountUp';
 import FormulaStory from '@/components/FormulaStory';
 import ThemeLab from '@/components/ThemeLab';
 
@@ -16,13 +15,11 @@ export default function Home() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="hero hero-seq">
-        <div className="wrap hero-grid">
-          <div>
-            <Ficha>San Juan, Puerto Rico · PharmD</Ficha>
+      <section className="hero">
+        <div className="wrap hero-grid solo">
+          <div className="hero-copy">
             <h1>
-              La farmacia del futuro necesita <em className="hl">criterio farmacéutico</em>,
-              no solo tecnología.
+              La farmacia del futuro necesita criterio farmacéutico, no solo tecnología.
             </h1>
             <p className="lead">
               Soy Carlos Guzmán, PharmD. Combino compounding, operación real de farmacia e
@@ -32,46 +29,26 @@ export default function Home() {
             </p>
             <div className="btn-row">
               <WAButton msg={wa.auditoria}>Solicitar una auditoría</WAButton>
-              <Link className="btn btn-ghost" href="/#compounding">Ver qué se puede formular</Link>
-            </div>
-            <p className="hero-note">
-              Farmacéutico de compounding 503A en ejercicio · Consultoría e implementación
-            </p>
-          </div>
-
-          <div className="hero-art">
-            <Portrait
-              alt="Carlos Guzmán, PharmD, farmacéutico de compounding en San Juan, Puerto Rico"
-              capLeft="PharmD · Compounding 503A"
-              capRight="San Juan, PR"
-            />
-            <div className="hero-tag t1" aria-hidden="true">
-              <span className="dot" /> Compounding 503A
-            </div>
-            <div className="hero-tag t2" aria-hidden="true">
-              <b>Rx</b> Protocolos para médicos
+              <Link className="link-pale" href="/#compounding">Ver qué se puede formular</Link>
             </div>
           </div>
         </div>
-        <a className="scroll-cue" href="#datos" aria-label="Bajar a los datos">
-          <span /> Baja
-        </a>
-      </section>
-
-      {/* ── DATOS QUE CUENTAN ── */}
-      <section className="datos" id="datos">
-        <div className="wrap">
-          <Reveal className="datos-in stg">
+        <div className="hero-photo">
+          <Portrait
+            alt="Carlos Guzmán, PharmD, farmacéutico de compounding en San Juan, Puerto Rico"
+            capLeft=""
+            capRight=""
+          />
+        </div>
+        <div className="wrap hero-facts">
+          <dl>
             {datos.map((d) => (
-              <div className="dato" key={d.k}>
-                <div className="dato-n">
-                  <CountUp to={d.n} prefix={d.antes || ''} suffix={d.despues || ''} />
-                </div>
-                <div className="dato-k">{d.k}</div>
-                <div className="dato-v">{d.v}</div>
+              <div key={d.k}>
+                <dt>{d.antes || ''}{d.n}{d.despues || ''}</dt>
+                <dd><b>{d.k}.</b> {d.v}</dd>
               </div>
             ))}
-          </Reveal>
+          </dl>
         </div>
       </section>
 
@@ -114,7 +91,7 @@ export default function Home() {
                 <li>Calidad, evidencia y cumplimiento regulatorio</li>
                 <li>Educación profesional a colegas</li>
               </ul>
-              <Link className="arrow" href="/protocolos">Ver protocolos para médicos →</Link>
+              <Link className="arrow" href="/protocolos">Ver protocolos para médicos</Link>
             </article>
 
             <article className="pillar">
@@ -128,7 +105,7 @@ export default function Home() {
                 <li>Automatización de refills y citas</li>
                 <li>Dashboards e integraciones a la medida</li>
               </ul>
-              <Link className="arrow" href="/sofia-rx">Conocer Sofía RX →</Link>
+              <Link className="arrow" href="/sofia-rx">Conocer Sofía RX</Link>
             </article>
           </Reveal>
         </div>
@@ -216,10 +193,10 @@ export default function Home() {
                 <p>{s.d}</p>
                 <ul>{s.li.map((l) => <li key={l}>{l}</li>)}</ul>
                 {s.href ? (
-                  <Link className="arrow" href={s.href}>{s.cta} →</Link>
+                  <Link className="arrow" href={s.href}>{s.cta}</Link>
                 ) : (
                   <WAButton msg={wa[s.waKey]} className="arrow" icon={false}>
-                    {s.cta} →
+                    {s.cta}
                   </WAButton>
                 )}
               </article>
