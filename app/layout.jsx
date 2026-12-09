@@ -1,31 +1,10 @@
 /* ══════════════════════════════════════════════════════════════════
-   TIPOGRAFÍA — tres opciones profesionales.
-   La activa es la de abajo. Para cambiar: comenta la que está activa
-   y descomenta la que quieras. Nada más hay que tocar.
-
-   A · CLÍNICA MODERNA (activa) — Instrument Sans + Inter
-       Limpia y actual. Es lo que usan Hims, Ro y One Medical.
-       Para: farmacia, telemedicina, med spa, práctica joven.
-
-   B · EDITORIAL — Source Serif 4 + Inter
-       Serif refinada, sin curvas raras. Autoridad establecida.
-       Para: especialistas, cirugía, práctica con trayectoria.
-
-   C · INSTITUCIONAL — Libre Franklin + Open Sans
-       El estándar de hospitales. Máxima familiaridad.
-       Para: clínicas grandes, laboratorios, grupos médicos.
+   TIPOGRAFÍA
+   Titulares: Archivo (variable, se usa estrecha y pesada, como la
+   etiqueta de un frasco). Texto: Source Serif 4, como una receta
+   impresa. Las dos viven en app/fonts/, no dependen de Google.
    ══════════════════════════════════════════════════════════════════ */
-
-// ── A · CLÍNICA MODERNA (activa) ──
-// Las fuentes de la opción A viven en app/fonts/ (no dependen de Google
-// al publicar). Las opciones B y C sí se bajan de Google Fonts.
 import localFont from 'next/font/local';
-
-// ── B · EDITORIAL ──
-// import { Source_Serif_4, Inter, IBM_Plex_Mono } from 'next/font/google';
-
-// ── C · INSTITUCIONAL ──
-// import { Libre_Franklin, Open_Sans, IBM_Plex_Mono } from 'next/font/google';
 import config, { T } from '@/site.config';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -34,47 +13,17 @@ import ScrollProgress from '@/components/ScrollProgress';
 import MetaPixel from '@/components/MetaPixel';
 import './globals.css';
 
-// ── A · CLÍNICA MODERNA (activa) ──
 const display = localFont({
-  src: './fonts/instrument-sans-latin-wght-normal.woff2',
-  weight: '400 700',
+  src: './fonts/archivo-latin-wdth-normal.woff2',
+  weight: '100 900',
   variable: '--font-display',
   display: 'swap',
 });
 
 const body = localFont({
-  src: './fonts/inter-latin-wght-normal.woff2',
-  weight: '100 900',
+  src: './fonts/source-serif-4-latin-opsz-normal.woff2',
+  weight: '200 900',
   variable: '--font-body',
-  display: 'swap',
-});
-
-// ── B · EDITORIAL ──
-// const display = Source_Serif_4({
-//   subsets: ['latin'], weight: ['500', '600', '700'],
-//   variable: '--font-display', display: 'swap',
-// });
-// const body = Inter({
-//   subsets: ['latin'], weight: ['400', '500', '600'],
-//   variable: '--font-body', display: 'swap',
-// });
-
-// ── C · INSTITUCIONAL ──
-// const display = Libre_Franklin({
-//   subsets: ['latin'], weight: ['500', '600', '700'],
-//   variable: '--font-display', display: 'swap',
-// });
-// const body = Open_Sans({
-//   subsets: ['latin'], weight: ['400', '500', '600'],
-//   variable: '--font-body', display: 'swap',
-// });
-
-const mono = localFont({
-  src: [
-    { path: './fonts/ibm-plex-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
-  ],
-  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -142,7 +91,7 @@ const personSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang={brand.lang} className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang={brand.lang} className={`${display.variable} ${body.variable}`}>
       <body style={cssVars}>
         <ScrollProgress />
         <script

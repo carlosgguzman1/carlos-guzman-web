@@ -11,6 +11,13 @@
    Para un cliente nuevo: escoge una y listo, o crea la tuya.
    ─────────────────────────────────────────────────────────────────── */
 export const PALETAS = {
+  // Negro, oro y crema — la marca personal de Carlos (negro, dorado, crema)
+  cg: {
+    paper: '#F6F1E6', paper2: '#ECE5D3', white: '#FDFBF6',
+    ink: '#16130C', slate: '#4B4639', line: '#D8CFB8',
+    primary: '#1A1713', primaryDeep: '#0A0A0A', soft: '#EBDFBC',
+    bright: '#D9AE45', accent: '#7A5A12',
+  },
   // Verde clínico — farmacia, medicina general, laboratorio
   clinico: {
     paper: '#F4F6F5', paper2: '#E8EDEB', white: '#FFFFFF',
@@ -50,8 +57,9 @@ export const PALETAS = {
 
 /* ── CONFIGURACIÓN DEL SITIO ────────────────────────────────────────── */
 const config = {
-  /* Paleta activa: clinico | confianza | estetica | bienestar | grafito */
-  theme: 'clinico',
+  /* Paleta activa: cg | clinico | confianza | estetica | bienestar | grafito
+     (para volver al verde de antes: theme: 'clinico') */
+  theme: 'cg',
 
   /* ── Píxel de Meta (medición de anuncios) ─────────────────────────
      Pega aquí el ID del píxel (solo números, sale en Events Manager).
