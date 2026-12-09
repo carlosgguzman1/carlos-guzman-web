@@ -11,12 +11,12 @@
    Para un cliente nuevo: escoge una y listo, o crea la tuya.
    ─────────────────────────────────────────────────────────────────── */
 export const PALETAS = {
-  // Negro, oro y crema — la marca personal de Carlos (negro, dorado, crema)
+  // Marfil, arena y oro — versión clara de la marca de Carlos (tinta oscura solo en textos y botones)
   cg: {
-    paper: '#F6F1E6', paper2: '#ECE5D3', white: '#FDFBF6',
-    ink: '#16130C', slate: '#4B4639', line: '#D8CFB8',
-    primary: '#1A1713', primaryDeep: '#0A0A0A', soft: '#EBDFBC',
-    bright: '#D9AE45', accent: '#7A5A12',
+    paper: '#FBF7F0', paper2: '#F3EBDD', white: '#FFFFFF',
+    ink: '#1E1A14', slate: '#5A5347', line: '#E4D9C4',
+    primary: '#1E1A14', primaryDeep: '#14110C', soft: '#F6EAC8',
+    bright: '#C9A24A', accent: '#85600F',
   },
   // Verde clínico — farmacia, medicina general, laboratorio
   clinico: {
