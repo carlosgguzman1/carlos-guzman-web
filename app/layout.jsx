@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import FloatWA from '@/components/FloatWA';
 import ScrollProgress from '@/components/ScrollProgress';
 import MetaPixel from '@/components/MetaPixel';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 const display = localFont({
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <FloatWA />
         <MetaPixel />
+        <Analytics />
       </body>
     </html>
   );
