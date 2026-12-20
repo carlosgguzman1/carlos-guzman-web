@@ -19,7 +19,7 @@ export default function GuiaMenopausia() {
           tu próxima cita y un diario de síntomas para llevar a tu médico.
         </p>
         <div className="btn-row">
-          <a className="btn" href="/guia-menopausia.pdf" download>
+          <a className="btn btn-ink" href="/guia-menopausia.pdf" download>
             Descargar la guía (PDF)
           </a>
         </div>
