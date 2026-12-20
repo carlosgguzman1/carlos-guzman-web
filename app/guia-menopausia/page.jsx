@@ -24,8 +24,18 @@ export default function GuiaMenopausia() {
           </a>
         </div>
         <p className="lead" style={{ marginTop: 28, fontSize: '0.95rem' }}>
-          ¿Buscas un médico en Puerto Rico que trabaje terapia hormonal? Escríbeme por Messenger a
-          la página Carlos Guzmán PharmD y te oriento, sin costo.
+          ¿Buscas un médico en Puerto Rico que trabaje terapia hormonal? Te recomiendo al
+          Dr. José Ocasio, médico de reemplazo hormonal que trabaja conmigo. Puedes sacar una
+          teleconsulta con él directamente.
+        </p>
+        <div className="btn-row">
+          <a className="btn btn-ghost" href="/dr-ocasio?utm_source=guia_menopausia">
+            Sacar cita con el Dr. Ocasio
+          </a>
+        </div>
+        <p className="lead" style={{ marginTop: 18, fontSize: '0.95rem' }}>
+          ¿Tienes dudas antes? Escríbeme por Messenger a la página Carlos Guzmán PharmD y te
+          oriento, sin costo.
         </p>
         <p style={{ marginTop: 18, fontSize: '0.85rem', opacity: 0.75 }}>
           Información educativa. No sustituye la evaluación de tu médico.
